@@ -25,13 +25,18 @@ public class ParfumController {
     public String listeParfums(ModelMap modelMap,
                                @RequestParam(name="page", defaultValue="0") int page,
                                @RequestParam(name="size", defaultValue="2") int size) {
+
         Page<Parfum> parfumsPage = parfumService.getAllParfumsParPage(page, size);
         List<Parfum> parfums = parfumsPage.getContent();
+
+        int totalPages = parfumsPage.getTotalPages(); // nombre total de pages
+
         modelMap.addAttribute("parfums", parfums);
-        modelMap.addAttribute("pages", new int[parfumsPage.getTotalPages()]);
+        modelMap.addAttribute("pages", new int[totalPages]); // pour générer les boutons
         modelMap.addAttribute("currentPage", page);
         modelMap.addAttribute("size", size);
-        return "ListeParfum";
+
+        return "ListeParfum"; // le template Thymeleaf
     }
 
     // Formulaire d'ajout
@@ -69,17 +74,19 @@ public class ParfumController {
     // Suppression
     @RequestMapping("/supprimerParfum")
     public String supprimerProduit(@RequestParam("id") Long id,
-                                   ModelMap modelMap,
-                                   @RequestParam (name="page",defaultValue = "0") int page,
-                                   @RequestParam (name="size", defaultValue = "2") int size) {
+                                   @RequestParam(name="page", defaultValue="0") int page,
+                                   @RequestParam(name="size", defaultValue="2") int size) {
         parfumService.deleteParfumById(id);
-        Page<Parfum> parfs = parfumService.getAllParfumsParPage(page,
-                size);
-        modelMap.addAttribute("produits", parfs);
-        modelMap.addAttribute("pages", new int[parfs.getTotalPages()]);
-        modelMap.addAttribute("currentPage", page);
-        modelMap.addAttribute("size", size);
-        return "listeParfum";
+
+        Page<Parfum> parfs = parfumService.getAllParfumsParPage(page, size);
+
+        // ✅ Si la page est vide après suppression, on recule d'une page
+        int currentPage = page;
+        if (parfs.getContent().isEmpty() && page > 0) {
+            currentPage = page - 1;
+        }
+
+        return "redirect:/parfums/Liste?page=" + currentPage + "&size=" + size;
     }
 
     // Formulaire de modification

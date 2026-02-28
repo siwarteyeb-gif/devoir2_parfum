@@ -1,5 +1,6 @@
 package com.example.parfums22.service;
 
+import com.example.parfums22.entities.Genre;
 import com.example.parfums22.entities.Parfum;
 import com.example.parfums22.repository.ParfumRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,4 +47,39 @@ public class ParfumServiceImpl implements ParfumService{
 
         return parfumRepository.findAll(PageRequest.of(page, size));
     }
+    @Override
+    public List<Parfum> findByNomParfum(String nom) {
+        return parfumRepository.findByNomParfum(nom);
+    }
+
+    @Override
+    public List<Parfum> findByNomParfumContains(String nom) {
+        return parfumRepository.findByNomParfumContains(nom);
+    }
+
+    @Override
+    public List<Parfum> findByNomPrix(String nom, Double prix) {
+        return parfumRepository.findByNomPrix(nom, prix);
+    }
+
+    @Override
+    public List<Parfum> findByGenre(Genre genre) {
+        return parfumRepository.findByGenre(genre);
+    }
+
+    @Override
+    public List<Parfum> findByGenreIdGen(int id) {
+        return parfumRepository.findByGenreIdGen(id);
+    }
+
+    @Override
+    public List<Parfum> findByOrderByNomParfumAsc() {
+        return parfumRepository.findByOrderByNomParfumAsc();
+    }
+
+    @Override
+    public List<Parfum> trierParfumsNomsPrix() {
+        return parfumRepository.trierParfumsNomsPrix();
+    }
 }
+
